@@ -17,11 +17,12 @@ public class SucursalService implements  ISucursalService{
 
     private final ISucursalRepository repo;
 
-
-
     @Override
     public List<SucursalDto> sucursalGet() {
-        return repo.findAll().stream().map(Mapper::toDto).toList();
+        return repo.findAll()
+                .stream()
+                .map(Mapper::toDto)
+                .toList();
     }
 
     @Override
@@ -31,15 +32,13 @@ public class SucursalService implements  ISucursalService{
                 .nombre(request.getNombre())
                 .direccion(request.getDireccion())
                 .build();
-
-        Mapper.toDto(repo.save(sucursal));
+        repo.save(sucursal);
 
     }
 
     @Override
     public SucursalDto findSucursal(Long id) {
         Sucursal suc = repo.findById(id).orElseThrow(()-> new NotFoundException("Sucursal no encontrada"));
-
         return Mapper.toDto(suc);
     }
 
@@ -54,7 +53,6 @@ public class SucursalService implements  ISucursalService{
     @Override
     public void actualizarSucursal(Long id, SucursalDto request) {
         Sucursal sucursal = repo.findById(id).orElseThrow(()-> new NotFoundException("Sucursal no encontrada"));
-
         sucursal.setDireccion(request.getDireccion());
         sucursal.setNombre(request.getNombre());
     }

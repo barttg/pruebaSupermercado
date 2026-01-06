@@ -17,10 +17,12 @@ public class DetalleVenta {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @ManyToOne (fetch = FetchType.LAZY)
+    @JoinColumn(name = "ventaId")
     private Venta venta;
 
     @ManyToOne
+    @JoinColumn(name = "productoId")
     private Producto producto;
     private Integer cantProd;
     private double precio;

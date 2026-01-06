@@ -13,24 +13,21 @@ import java.util.stream.Collectors;
 
 public class Mapper {
 
-
     //Mapeo de producto a DTO
     public static ProductoDto toDto(Producto p) {
         if (p == null) return null;
-
 
         return ProductoDto.builder()
                 .id(p.getId())
                 .nombre(p.getNombre())
                 .categoria(p.getCategoria())
                 .precio(p.getPrecio())
+                .cantidad(p.getCantidad())
                 .build();
     }
-
     //Mapeo de Venta a DTO
 
     public static VentaDto toDto (Venta venta){
-
         if(venta == null) return null;
 
         var detalle = venta.getDetalle().stream().map(det ->
@@ -41,7 +38,7 @@ public class Mapper {
                         .precio(det.getPrecio())
                         .subTotal(det.getPrecio() * det.getCantProd())
                         .build()
-        ).toList();
+        ).collect(Collectors.toList());
 
         var total = detalle.stream()
                 .map(DetalleVentaDto::getSubTotal)
@@ -56,12 +53,7 @@ public class Mapper {
                 .total(total)
                 .build();
 
-
-
-
     }
-
-
     //Mapeo de Sucursal  a DTO
 
     public static SucursalDto toDto(Sucursal s){

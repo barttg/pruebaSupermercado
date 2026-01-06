@@ -22,7 +22,6 @@ public class ProductoController {
     }
 
 
-
     @GetMapping("/{id}")
     public ResponseEntity<ProductoDto> product(@PathVariable Long id){
         return ResponseEntity.ok(prodService.findProd(id));
@@ -32,7 +31,20 @@ public class ProductoController {
     @PostMapping()
     public ResponseEntity<String> crearDto(@RequestBody ProductoDto product){
         prodService.crearProducto(product);
-        return ResponseEntity.created(URI.create("/api/productos"), product.getId().);
+        return ResponseEntity.created(URI.create("/api/productos" + product.getId())).body("exitoso!!");
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> actualizarProducto(@PathVariable Long id, @RequestBody ProductoDto dto) {
+        // Primero ejecutar la lógica de negocio
+        prodService.editProd(id, dto);
+        return ResponseEntity.ok("Producto actualizado exitosamente");
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> borrarP(@PathVariable Long id){
+        prodService.eliminarProd(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
